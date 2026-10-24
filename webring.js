@@ -163,7 +163,7 @@
   WebringElement.prototype.constructor = WebringElement;
 
   Object.defineProperty(WebringElement, "observedAttributes", {
-    get: function () { return ["site", "data-src", "theme"]; }
+    get: function () { return ["site", "data-src", "theme", "no-inline"]; }
   });
 
   WebringElement.prototype._root = function () {
@@ -202,8 +202,12 @@
   };
 
   WebringElement.prototype._load = async function () {
-    // 1) Inline override wins.
-    var inline = document.getElementById("webring-members");
+    // 1) Inline override wins — UNLESS this instance opts out via the
+    //    boolean `no-inline` attribute. Useful when a single page hosts
+    //    multiple widgets that should pull from different sources (e.g.
+    //    a "live" widget next to a self-hosted demo).
+    var allowInline = !this.hasAttribute("no-inline");
+    var inline = allowInline && document.getElementById("webring-members");
     if (inline && inline.textContent.trim()) {
       try {
         var data = JSON.parse(inline.textContent);

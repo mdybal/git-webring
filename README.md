@@ -39,6 +39,7 @@ Custom element names are required to contain a hyphen (per the [custom elements 
 | `site`      | yes   | &mdash;        | Your site's homepage URL. Drives ring order lookup. |
 | `data-src`  | no    | `./members.json` next to `webring.js` | URL of the registry JSON. |
 | `theme`     | no    | `auto`         | `light` / `dark` / `auto`. `auto` inherits the visitor's OS color scheme. |
+| | `no-inline` | no    | &mdash;        | Boolean. Skip the global `<script id="webring-members">` override even when present on the page, forcing this instance to honor `data-src` (or fall back to the default registry URL). Useful when a single page hosts multiple widgets with different data sources. |
 
 ### Customizing the look
 
